@@ -1,0 +1,436 @@
+/* =========================
+   GLOBAL
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f4f7f8;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    background: linear-gradient(135deg, #004d66, #007799);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    color: white;
+    margin: 0 12px;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+}
+
+nav a:hover {
+    color: #ffcc00;
+}
+
+.hamburger {
+    display: none;   /* hidden on desktop */
+}
+
+
+/* =========================
+   HERO + CAROUSEL
+========================= */
+
+
+/* Carousel images */
+.hero {
+    position: relative;
+    height: 300px;          /* 🔧 reduce height */
+    overflow: hidden;
+}
+
+.carousel {
+    position: absolute;
+    inset: 0;
+}
+
+.carousel img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* keeps full width */
+    object-position: center 20%;  /* 🔧 moves focus UP */
+    display: none;
+}
+
+.carousel img.active {
+    display: block;
+}
+
+/* About image container (recommended) */
+#about {
+    text-align: center;
+}
+
+/* About image */
+#about img {
+    max-width: 600px;     /* 🔧 control image size */
+    width: 100%;
+    height: auto;         /* keeps original ratio */
+    display: block;
+    margin: 20px auto;    /* centers image */
+    border-radius: 12px;  /* optional */
+}
+
+
+
+/* Hero text overlay */
+.hero h2,
+.hero p,
+.hero button {
+    position: relative;
+    z-index: 2;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.hero button {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #ffcc00, #ffaa00);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.hero button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+/* =========================
+   SERVICES
+========================= */
+.service-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.service-card {
+    background: white;
+    width: 260px;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+    text-align: center;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+}
+
+.service-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+}
+
+.service-card h3 {
+    margin-top: 10px;
+    color: #004d66;
+}
+
+.service-card p {
+    font-size: 14px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .service-card {
+        width: 90%;
+    }
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+.about-section {
+    padding: 60px 20px;
+    background-color: #ffffff;
+}
+
+.about-container {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.about-image {
+    flex: 1;
+    text-align: center;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-content h2 {
+    color: #004d66;
+    margin-bottom: 15px;
+}
+
+.about-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.about-content ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 15px;
+}
+
+.about-content ul li {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.about-content .owner {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #007799;
+}
+
+
+
+/* =========================
+   CONTACT
+========================= */
+form {
+    max-width: 400px;
+    margin: auto;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #25D366;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #1ebe5d;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+.site-footer {
+    background: linear-gradient(135deg, #003344, #005577);
+    color: white;
+    padding: 40px 20px 10px;
+    font-size: 14px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 220px;
+}
+
+.footer-section h3,
+.footer-section h4 {
+    color: #ffcc00;
+    margin-bottom: 10px;
+}
+
+.footer-section p,
+.footer-section a {
+    color: #ddd;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.footer-section a:hover {
+    color: #ffcc00;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 25px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 10px;
+    font-size: 13px;
+}
+
+/* =========================
+   MOBILE RESPONSIVE FIX ONLY
+   (NO DESIGN CHANGES)
+========================= */
+@media (max-width: 768px) {
+
+    /* Fix header alignment */
+    header {
+        text-align: left;
+    }
+
+    .nav-container {
+        flex-direction: row;
+    }
+
+    /* Hamburger visible */
+    .hamburger {
+        display: block;
+    }
+
+    /* Hide nav initially */
+    nav {
+        display: block;          /* IMPORTANT */
+        max-height: 0;
+        overflow: hidden;
+        width: 100%;
+        transition: max-height 0.4s ease;
+    }
+
+    /* Show menu when toggled */
+    nav.show {
+        max-height: 300px;
+    }
+
+    nav a {
+        display: block;
+        padding: 12px;
+        text-align: center;
+    }
+
+    /* Hero resize */
+    .hero {
+        height: 220px;
+    }
+
+    .hero h2 {
+        font-size: 22px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero button {
+        width: 90%;
+        max-width: 280px;
+    }
+
+    /* Services stack */
+    .service-card {
+        width: 90%;
+    }
+
+    /* About section stack */
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-content {
+        padding: 0 10px;
+    }
+
+    #about img {
+        max-width: 90%;
+    }
+
+    /* Footer stack */
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+
+
